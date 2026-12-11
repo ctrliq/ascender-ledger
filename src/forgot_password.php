@@ -2,11 +2,16 @@
 $account = array();
 include_once('includes/global.php');
 
+if (!local_auth_enabled()) {
+	Header("Location: /login/\n\n");
+	exit;
+}
+
 if (isset($_POST['email']) && is_string($_POST['email'])) {
 	sleep(1);
 	if (filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
 		$email = sql_clean_email($_POST['email']);
-		$user = db_fetch_assoc_prepare('SELECT * FROM `users` WHERE `email` = ? AND `enabled` = 1', array($email));
+		$user = db_fetch_assoc_prepare("SELECT * FROM `users` WHERE `email` = ? AND `enabled` = 1 AND (`oidc_sub` IS NULL OR `oidc_sub` = '')", array($email));
 
 		/*
 			The link is built from the configured Base URL, never from the request: the Host
