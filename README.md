@@ -59,7 +59,8 @@ Ascender authenticates to Ledger with a token, so it keeps working when Ascender
 Users can log in through an OIDC provider such as Keycloak, Microsoft Entra ID or Okta. Configure it under Admin, Settings, Authentication.
 
 - Create a confidential client at the provider with the **Redirect URI** shown on the settings page, and the Base URL followed by `/login/` as post logout redirect URI
-- Users are linked by username on their first OIDC login, and by their OIDC subject after that
+- Users are linked by their OIDC subject. With **Link Local Users** on, an existing local user with the same username is linked on their first OIDC login, but never an administrator
+- Users linked to OIDC can't log in with a local password or a reset link
 - Teams with an **OIDC Group** get their members from the groups claim at every login
 - OIDC sessions are checked against the provider every 5 minutes
 - When local authentication is disabled and the provider is unavailable, enable it again from the web container with `php /var/www/html/utility/local_auth.php enable`

@@ -141,7 +141,7 @@ function auth_check() {
 		$code = sql_clean_code($_GET['code']);
 		$user = new User();
 		$account = $user->retrieve_by_code($code);
-		if ($user->id && $user->enabled) {
+		if ($user->id && $user->enabled && (string) $user->oidc_sub == '') {
 			session_regenerate_id(true);
 			$_SESSION['auth'] = TRUE;
 			$_SESSION['username'] = $account['username'];
@@ -200,7 +200,7 @@ function check_user_password($username, $pass) {
 	$username  = sql_clean_username(strtolower($username));
 	$user = new User();
 	$account = $user->retrieve_by_username($username);
-	if ($user->id && $user->enabled && $user->password != '') {
+	if ($user->id && $user->enabled && $user->password != '' && (string) $user->oidc_sub == '') {
 		if (password_verify(hash_hmac('sha256', $pass, FIRSTKEY), $user->password)) {
 			// Check if password needs rehashing
 			if (password_needs_rehash($user->password, PASSWORD_DEFAULT)) {

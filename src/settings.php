@@ -36,6 +36,7 @@ $oidc_secret = read_setting('oidc_secret', '');
 $oidc_provider_url = read_setting('oidc_provider_url', '');
 $oidc_verify_ssl = read_setting('oidc_verify_ssl', '1');
 $oidc_create_users = read_setting('oidc_create_users', '1');
+$oidc_link_users = read_setting('oidc_link_users', '0');
 $oidc_username_claim = read_setting('oidc_username_claim', 'preferred_username');
 $oidc_groups_claim = read_setting('oidc_groups_claim', 'groups');
 $disable_local_auth = read_setting('disable_local_auth', '0');
@@ -147,6 +148,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'save' && $_SERVER['REQUEST_MET
 
 		write_setting('oidc_verify_ssl', (isset($_POST['oidc_verify_ssl']) ? '1' : '0'));
 		write_setting('oidc_create_users', (isset($_POST['oidc_create_users']) ? '1' : '0'));
+		write_setting('oidc_link_users', (isset($_POST['oidc_link_users']) ? '1' : '0'));
 		foreach (array('oidc_username_claim' => 'preferred_username', 'oidc_groups_claim' => 'groups') as $f => $default) {
 			$claim = oidc_clean_claim(post_str($f));
 			write_setting($f, ($claim == '' ? $default : $claim));

@@ -69,6 +69,14 @@
 					</div>
 
 					<div class="mb-3">
+						<div class="form-check form-switch">
+							<input type="checkbox" class="form-check-input" name=oidc_link_users id=oidc_link_users {% if settings.oidc_link_users == '1' %}checked{% endif %}>
+							<label class="form-check-label fs-6 fw-bold" for="oidc_link_users">Link Local Users</label>
+						</div>
+						<div class="form-text w-75">Link an existing local user with the same username on their first OIDC login.  Administrators are never linked.</div>
+					</div>
+
+					<div class="mb-3">
 						<label class="form-label fs-6 fw-bold">Username Claim</label>
 						<div>
 							<input type="text" class="form-control w-75" name=oidc_username_claim id=oidc_username_claim value='{{ settings.oidc_username_claim }}'>

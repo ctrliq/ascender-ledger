@@ -45,7 +45,8 @@ function oidc_client() {
 
 /*
 	Finds the user for the verified claims by their OIDC subject, links an existing user with the
-	same username, or creates one.  Returns the User, or the reason the login is refused.
+	same username when Link Local Users is on, or creates one.  Returns the User, or the reason the
+	login is refused.
 */
 function oidc_user($claims) {
 	$claim = oidc_clean_claim(read_setting('oidc_username_claim', 'preferred_username'));
@@ -74,7 +75,13 @@ function oidc_user($claims) {
 			return "$username is linked to another OIDC subject";
 		}
 		if (isset($u['id'])) {
+			if (read_setting('oidc_link_users', '0') != '1') {
+				return "$username is a local user";
+			}
 			$user->retrieve($u['id']);
+			if ($user->super) {
+				return "$username is a local administrator";
+			}
 		} elseif (read_setting('oidc_create_users', '1') == '1') {
 			$user->set_username($username);
 			$user->set_registered(1);
